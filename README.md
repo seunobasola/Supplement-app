@@ -11,9 +11,17 @@ There are no accounts and no database. Answers live only in the browser tab's me
 npm install
 npm run dev      # http://localhost:3000
 npm test         # recommendation-rule tests
-npm run build    # production build
-npm start        # serve the production build
+npm run build    # static export into out/
 ```
+
+## Live site (GitHub Pages)
+
+The site is published at **https://seunobasola.github.io/Supplement-app/**.
+
+Every push to `main` runs [.github/workflows/deploy.yml](.github/workflows/deploy.yml), which installs, runs the tests,
+builds a static export and publishes it to GitHub Pages. Progress shows under the repository's **Actions** tab.
+
+One-time setup: repository **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 ## How it works
 
