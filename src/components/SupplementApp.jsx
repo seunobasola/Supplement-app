@@ -1,6 +1,6 @@
 'use client';
 
-import { useReducer } from 'react';
+import { useEffect, useReducer } from 'react';
 import { STEPS } from '../data/questions.js';
 import Welcome from './Welcome.jsx';
 import Questionnaire from './Questionnaire.jsx';
@@ -50,6 +50,14 @@ function reducer(state, action) {
 export default function SupplementApp() {
   const [state, dispatch] = useReducer(reducer, initialState);
   const focusHeading = state.interacted;
+
+  // Links to "/#start" (for example from the How it works page) open step 1 directly.
+  useEffect(() => {
+    if (window.location.hash === '#start') {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      dispatch({ type: 'start' });
+    }
+  }, []);
 
   return (
     <>

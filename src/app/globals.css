@@ -500,6 +500,169 @@ fieldset[tabindex='-1']:focus-visible {
   color: var(--text-muted);
 }
 
+/* A feature card that links somewhere: the whole card is clickable */
+.feature--link {
+  transition:
+    transform var(--speed) var(--ease),
+    box-shadow var(--speed) var(--ease),
+    border-color var(--speed) var(--ease);
+}
+
+.feature--link:hover {
+  border-color: var(--secondary);
+  transform: translate(-2px, -2px);
+  box-shadow: calc(var(--shadow-offset) + 2px) calc(var(--shadow-offset) + 2px) 0 var(--secondary);
+}
+
+.feature--link:has(.feature__link:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.feature__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.feature__link:focus-visible {
+  outline: none;
+}
+
+.feature__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.feature .feature__more {
+  margin-top: var(--space-3);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.feature--link:hover .feature__more {
+  text-decoration: underline;
+}
+
+/* Links styled as buttons */
+a.btn {
+  text-decoration: none;
+}
+
+.back-link {
+  font-weight: 700;
+  color: var(--secondary);
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- How it works ---------- */
+
+.how > p:first-child {
+  margin: 0;
+}
+
+.how section > h2 {
+  margin-bottom: var(--space-5);
+}
+
+.how-steps,
+.how-after {
+  list-style: none;
+  display: grid;
+  gap: var(--space-5);
+}
+
+.how-step {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .how-step {
+    grid-template-columns: auto 1fr;
+    gap: var(--space-5);
+  }
+}
+
+.how-step__num {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--accent);
+  text-shadow: 3px 3px 0 var(--primary);
+}
+
+.how-step__body h3 {
+  font-size: 1.45rem;
+  margin-bottom: var(--space-4);
+}
+
+.how-step__label {
+  margin: var(--space-4) 0 var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.how-step__body p {
+  margin: 0;
+}
+
+.how-step__asks {
+  list-style: none;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.how-step__asks strong {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-weight: 500;
+}
+
+@media (min-width: 768px) {
+  .how-after {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.how-after .card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.how-after__tag {
+  justify-self: start;
+  padding: 2px var(--space-3);
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.how-after h3 {
+  margin: 0;
+  color: var(--text);
+}
+
+.how-after p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
 /* ---------- Progress ---------- */
 
 .progress {
@@ -1107,7 +1270,8 @@ button.progress__btn:hover .progress__label {
   .btn:hover,
   .btn:active,
   .choice:hover,
-  .supplement:hover {
+  .supplement:hover,
+  .feature--link:hover {
     transform: none;
   }
 }

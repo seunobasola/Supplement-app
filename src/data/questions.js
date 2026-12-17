@@ -10,7 +10,9 @@ export const STEPS = [
   {
     id: 'goals',
     title: 'What are you aiming for?',
+    shortTitle: 'Your goals',
     intro: 'Pick the areas you would most like a routine to support.',
+    why: 'Your goals decide which nutrients we look at first. Limiting you to three keeps the routine short and focused, rather than a long list of pills.',
     questions: [
       {
         id: 'goals',
@@ -38,7 +40,9 @@ export const STEPS = [
   {
     id: 'about',
     title: 'A little about you',
+    shortTitle: 'About you',
     intro: 'Age and sunlight change which nutrients people tend to run short of.',
+    why: 'The body makes vitamin D from sunlight, so limited daylight can leave a gap. After about 50, the body absorbs vitamin B12 from food less well. Under-18s are referred to a professional, because their needs differ.',
     questions: [
       {
         id: 'age',
@@ -72,7 +76,9 @@ export const STEPS = [
   {
     id: 'diet',
     title: 'How do you eat?',
+    shortTitle: 'Your diet',
     intro: 'Some eating patterns leave predictable gaps that are easy to cover.',
+    why: 'Some nutrients come mostly from particular foods: B12 from animal foods, omega-3 from oily fish, calcium largely from dairy. Knowing how you eat shows where a gap is likely.',
     questions: [
       {
         id: 'diet',
@@ -106,7 +112,9 @@ export const STEPS = [
   {
     id: 'current',
     title: 'What do you take already?',
+    shortTitle: 'Current supplements',
     intro: 'So we avoid doubling up on anything already in your routine.',
+    why: 'Taking the same nutrient from two products is an easy way to take more than you need. Anything you already take is marked on your results, with a reminder to check labels for overlap.',
     questions: [
       {
         id: 'current',
@@ -134,6 +142,8 @@ export const STEPS = [
   {
     id: 'health',
     title: 'A quick health check',
+    shortTitle: 'Health check',
+    why: 'Pregnancy, breastfeeding, prescription medicines and medical conditions can all change what is safe. If any apply, we show a professional-review message instead of a routine.',
     intro:
       'Some situations need a professional to look at supplements with you. If any of these apply, we will not generate an automated routine.',
     questions: [

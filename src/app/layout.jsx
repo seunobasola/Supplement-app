@@ -7,7 +7,7 @@ import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 
 export const metadata = {
-  title: 'Supplement-app',
+  title: { default: 'Supplement-app', template: '%s · Supplement-app' },
   description:
     'Supplement-app: answer a few questions and get a general, educational supplement routine. Your answers never leave your browser.',
 };

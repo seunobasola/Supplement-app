@@ -1,10 +1,16 @@
+import Link from 'next/link';
 import { STEPS } from '../data/questions.js';
 import Button from './Button.jsx';
 import Notice from './Notice.jsx';
 import ScreenHeading from './ScreenHeading.jsx';
 
 const FEATURES = [
-  { title: `${STEPS.length} quick steps`, text: 'Goals, a little about you, diet, current supplements and a short health check.' },
+  {
+    title: `${STEPS.length} quick steps`,
+    text: 'Goals, a little about you, diet, current supplements and a short health check.',
+    href: '/how-it-works',
+    more: 'See how it works',
+  },
   { title: 'Clear reasons', text: 'Every suggestion shows the simple rule behind it. No black box, no AI guesswork.' },
   { title: 'Stays with you', text: 'Your answers are held in this tab only. Nothing is sent or saved.' },
 ];
@@ -22,9 +28,24 @@ export default function Welcome({ onStart, onResume, hasAnswers, focusHeading })
 
       <ul className="feature-list">
         {FEATURES.map((f) => (
-          <li key={f.title} className="feature">
-            <h2 className="feature__title">{f.title}</h2>
+          <li key={f.title} className={`feature${f.href ? ' feature--link' : ''}`}>
+            <h2 className="feature__title">
+              {/* The link's ::after covers the whole card, so the card is one big click target */}
+              {f.href ? (
+                <Link href={f.href} className="feature__link">
+                  {f.title}
+                  <span className="visually-hidden">: {f.more.toLowerCase()}</span>
+                </Link>
+              ) : (
+                f.title
+              )}
+            </h2>
             <p>{f.text}</p>
+            {f.href && (
+              <p className="feature__more" aria-hidden="true">
+                {f.more} →
+              </p>
+            )}
           </li>
         ))}
       </ul>
