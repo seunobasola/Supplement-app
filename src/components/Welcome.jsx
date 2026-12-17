@@ -43,14 +43,14 @@ export default function Welcome({ onStart, onResume, hasAnswers, focusHeading })
             <p>{f.text}</p>
             {f.href && (
               <p className="feature__more" aria-hidden="true">
-                {f.more} <span className="feature__arrow">→</span>
+                <span className="more-text">{f.more}</span> <span className="feature__arrow">→</span>
               </p>
             )}
           </li>
         ))}
       </ul>
 
-      <Notice title="Before you begin">
+      <Notice title="Before you begin" href="/medical-disclaimer" linkLabel="Read the full medical disclaimer">
         <p>
           This is general educational information, not medical advice. It cannot replace a conversation with
           a doctor, pharmacist or registered dietitian.

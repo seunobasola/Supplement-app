@@ -18,7 +18,9 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    // data-scroll-behavior: Next.js pauses our CSS smooth scrolling during page changes,
+    // so a new page opens instantly at the right place.
+    <html lang="en" data-scroll-behavior="smooth">
       <body>
         <div className="app">
           <a className="skip-link" href="#main">

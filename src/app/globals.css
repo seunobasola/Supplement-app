@@ -323,6 +323,18 @@ fieldset[tabindex='-1']:focus-visible {
   color: var(--text);
 }
 
+.site-footer a {
+  color: var(--secondary);
+  font-weight: 700;
+  text-underline-offset: 3px;
+  border-radius: 2px;
+  transition: color var(--speed) var(--ease);
+}
+
+.site-footer a:hover {
+  color: var(--secondary-light);
+}
+
 /* ---------- Shared pieces ---------- */
 
 .screen {
@@ -509,6 +521,80 @@ fieldset[tabindex='-1']:focus-visible {
   margin-bottom: 0;
 }
 
+/* A notice that links somewhere: the whole notice is clickable */
+.notice--link {
+  position: relative;
+  box-shadow: 4px 4px 0 var(--bg-sunken);
+  transition:
+    transform var(--speed) var(--ease),
+    box-shadow var(--speed) var(--ease),
+    border-color var(--speed) var(--ease);
+}
+
+.notice--link:hover,
+.notice--link:has(.notice__link:focus-visible) {
+  transform: var(--lift);
+  box-shadow: 6px 6px 0 var(--secondary);
+}
+
+.notice--warning.notice--link:hover,
+.notice--warning.notice--link:has(.notice__link:focus-visible) {
+  box-shadow: 6px 6px 0 var(--accent);
+}
+
+.notice--link:active {
+  transform: none;
+  box-shadow: 2px 2px 0 var(--secondary);
+  transition-duration: 60ms;
+}
+
+.notice--link:has(.notice__link:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.notice__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.notice__link:focus-visible {
+  outline: none;
+}
+
+.notice__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.notice .notice__more {
+  margin-top: var(--space-2);
+  font-weight: 700;
+  color: var(--secondary);
+}
+
+.notice--warning .notice__more {
+  color: var(--accent);
+}
+
+/* "Read more" text in linked cards: the underline fades in on hover, text only */
+.more-text {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--speed) var(--ease);
+}
+
+:is(.notice--link, .feature--link):hover .more-text {
+  text-decoration-color: currentColor;
+}
+
+.notice--link:is(:hover, :has(.notice__link:focus-visible)) .arrow--forward {
+  transform: var(--nudge);
+}
+
 .reason-list {
   margin: 0 0 var(--space-4) var(--space-5);
   list-style: square;
@@ -616,16 +702,6 @@ fieldset[tabindex='-1']:focus-visible {
   color: var(--accent);
 }
 
-.feature .feature__more {
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 3px;
-  transition: text-decoration-color var(--speed) var(--ease);
-}
-
-.feature--link:hover .feature__more {
-  text-decoration-color: currentColor;
-}
 
 /* Links styled as buttons */
 a.btn {
@@ -647,6 +723,52 @@ a.btn {
 .back-link:hover {
   color: var(--secondary-light);
   text-decoration-color: currentColor;
+}
+
+/* ---------- Info pages (medical disclaimer) ---------- */
+
+.info-page > p:first-child {
+  margin: 0;
+}
+
+.info-page section > h2 {
+  margin-bottom: var(--space-4);
+}
+
+.info-grid {
+  list-style: none;
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .info-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.info-grid h3 {
+  margin-bottom: var(--space-2);
+}
+
+.info-grid p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* A list of things the app is NOT: crossed markers instead of dots */
+.check-list.check-list--no li::before {
+  content: '×';
+  top: 0;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1.3;
+  color: var(--primary);
 }
 
 /* ---------- How it works ---------- */
