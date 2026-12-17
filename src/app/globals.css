@@ -3,17 +3,23 @@
    ========================================================================== */
 
 :root {
-  --primary: #d946ef;
-  --secondary: #06b6d4;
-  --accent: #fbbf24;
-  --bg: #1e1b4b;
-  --text: #e9d5ff;
+  /* Palette */
+  --primary: #e07a5f; /* warm terracotta */
+  --secondary: #81b29a; /* muted sage */
+  --accent: #f2cc8f; /* soft sand */
+  --bg: #14211d; /* deep pine charcoal */
+  --text: #f4f1de; /* warm alabaster */
 
-  --bg-raised: #2a2563;
-  --bg-sunken: #17143d;
-  --text-muted: #c4b5fd;
-  --line: rgba(233, 213, 255, 0.22);
-  --warning-bg: #3b2a1f;
+  /* Shades derived from the palette (all text pairings pass WCAG AA) */
+  --primary-dark: #c8664c;
+  --secondary-light: #a8cbb8;
+  --bg-raised: #1f3129;
+  --bg-sunken: #0e1814;
+  --text-muted: #cfcab3;
+  --line: rgba(244, 241, 222, 0.2);
+  --warning-bg: #2e2a1e;
+  --primary-tint: rgba(224, 122, 95, 0.14);
+  --secondary-tint: rgba(129, 178, 154, 0.12);
 
   --font-display: 'Righteous', 'Trebuchet MS', system-ui, sans-serif;
   --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -52,9 +58,9 @@ body {
   background-color: var(--bg);
   /* Subtle retro grid and a warm horizon glow */
   background-image:
-    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(217, 70, 239, 0.18), transparent 70%),
-    linear-gradient(rgba(233, 213, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(233, 213, 255, 0.035) 1px, transparent 1px);
+    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(224, 122, 95, 0.16), transparent 70%),
+    linear-gradient(rgba(244, 241, 222, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 241, 222, 0.035) 1px, transparent 1px);
   background-size: auto, 32px 32px, 32px 32px;
   color: var(--text);
   font-family: var(--font-body);
@@ -197,7 +203,7 @@ fieldset[tabindex='-1']:focus-visible {
   width: 1100px;
   height: 1100px;
   transform: translate(-50%, -50%);
-  background: repeating-conic-gradient(rgba(251, 191, 36, 0.07) 0deg 6deg, transparent 6deg 18deg);
+  background: repeating-conic-gradient(rgba(242, 204, 143, 0.07) 0deg 6deg, transparent 6deg 18deg);
   pointer-events: none;
 }
 
@@ -416,7 +422,7 @@ fieldset[tabindex='-1']:focus-visible {
   padding: var(--space-4) var(--space-5);
   border-radius: var(--radius);
   border: 2px solid var(--secondary);
-  background: rgba(6, 182, 212, 0.1);
+  background: var(--secondary-tint);
 }
 
 .notice--warning {
@@ -693,7 +699,7 @@ a.btn {
   background: repeating-linear-gradient(
     -45deg,
     var(--primary) 0 10px,
-    #c026d3 10px 20px
+    var(--primary-dark) 10px 20px
   );
   border-right: 2px solid var(--text);
   transition: width 400ms var(--ease);
@@ -749,7 +755,7 @@ button.progress__btn {
 }
 
 button.progress__btn:hover {
-  background: rgba(6, 182, 212, 0.12);
+  background: var(--secondary-tint);
 }
 
 button.progress__btn:hover .progress__label {
@@ -903,7 +909,7 @@ button.progress__btn:hover .progress__label {
 
 .choice:has(input:checked) {
   border-color: var(--primary);
-  background: rgba(217, 70, 239, 0.14);
+  background: var(--primary-tint);
 }
 
 .choice:has(input:focus-visible) {
@@ -973,7 +979,7 @@ button.progress__btn:hover .progress__label {
 }
 
 .timeline__slot--activity {
-  border-left-color: #22d3ee;
+  border-left-color: var(--secondary-light);
 }
 
 .timeline__slot--evening {
@@ -984,7 +990,7 @@ button.progress__btn:hover .progress__label {
   content: '';
   position: absolute;
   left: -12px;
-  top: 2px;
+  top: 0;
   width: 20px;
   height: 20px;
   border-radius: 50%;
