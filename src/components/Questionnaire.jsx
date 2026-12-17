@@ -86,12 +86,12 @@ function StepForm({ step, stepIndex, isLast, answers, onAnswer, onNext, onBack, 
 
       <div className="actions actions--split">
         <Button variant="secondary" onClick={onBack}>
-          <span aria-hidden="true">← </span>
+          <span className="arrow arrow--back" aria-hidden="true">←</span>
           {stepIndex === 0 ? 'Back to start' : 'Back'}
         </Button>
         <Button type="submit">
           {isLast ? 'See my routine' : 'Next'}
-          <span aria-hidden="true"> →</span>
+          <span className="arrow arrow--forward" aria-hidden="true">→</span>
         </Button>
       </div>
     </form>

@@ -12,6 +12,7 @@
 
   /* Shades derived from the palette (all text pairings pass WCAG AA) */
   --primary-dark: #c8664c;
+  --primary-light: #e8937c; /* primary hover */
   --secondary-light: #a8cbb8;
   --bg-raised: #1f3129;
   --bg-sunken: #0e1814;
@@ -28,8 +29,18 @@
   --radius: 14px;
   --radius-sm: 8px;
   --shadow-offset: 6px;
+  /* Motion. Every movement on the site comes from these variables, so the
+     reduced-motion block at the end can switch it all off in one place. */
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --speed: 180ms;
+  --speed: 180ms; /* hover and focus feedback */
+  --speed-slow: 360ms; /* screens and panels appearing */
+  --lift: translate(-2px, -2px); /* cards and buttons rising on hover */
+  --lift-sm: translate(-1px, -1px);
+  --press: translate(2px, 2px); /* buttons pressed down */
+  --nudge: translateX(4px); /* arrows sliding toward where they point */
+  --nudge-back: translateX(-4px);
+  --spin: rotate(-180deg); /* the "start over" arrow winds back */
+  --enter-offset: 12px; /* distance new content slides up from */
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -50,6 +61,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth; /* e.g. the skip link; turned off for reduced motion */
 }
 
 body {
@@ -139,10 +151,33 @@ a {
   font-weight: 700;
   border-radius: var(--radius-sm);
   text-decoration: none;
+  transition: top var(--speed) var(--ease);
 }
 
 .skip-link:focus {
   top: var(--space-4);
+}
+
+/* Arrows inside links and buttons slide toward where they point on hover */
+.arrow {
+  display: inline-block;
+  transition: transform var(--speed) var(--ease);
+}
+
+.back-link .arrow--back {
+  margin-right: 0.3em;
+}
+
+:is(.btn, .back-link):is(:hover, :focus-visible) .arrow--forward {
+  transform: var(--nudge);
+}
+
+:is(.btn, .back-link):is(:hover, :focus-visible) .arrow--back {
+  transform: var(--nudge-back);
+}
+
+:is(.btn, .back-link):is(:hover, :focus-visible) .arrow--restart {
+  transform: var(--spin);
 }
 
 :focus-visible {
@@ -295,6 +330,20 @@ fieldset[tabindex='-1']:focus-visible {
   gap: var(--space-5);
 }
 
+/* New screens and questionnaire steps fade and slide gently into place.
+   (The questionnaire wrapper stays put; each step animates instead.) */
+.screen:not(.quiz),
+.step-form {
+  animation: enter var(--speed-slow) var(--ease) both;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--enter-offset));
+  }
+}
+
 .screen-heading {
   margin-bottom: calc(-1 * var(--space-3));
 }
@@ -367,7 +416,7 @@ fieldset[tabindex='-1']:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-1);
+  gap: var(--space-2);
   min-height: 48px;
   padding: var(--space-3) var(--space-5);
   border: 2px solid var(--text);
@@ -380,6 +429,7 @@ fieldset[tabindex='-1']:focus-visible {
     transform var(--speed) var(--ease),
     box-shadow var(--speed) var(--ease),
     background-color var(--speed) var(--ease),
+    border-color var(--speed) var(--ease),
     color var(--speed) var(--ease);
 }
 
@@ -390,7 +440,8 @@ fieldset[tabindex='-1']:focus-visible {
 }
 
 .btn--primary:hover {
-  transform: translate(-2px, -2px);
+  background: var(--primary-light);
+  transform: var(--lift);
   box-shadow: 6px 6px 0 var(--secondary);
 }
 
@@ -404,13 +455,14 @@ fieldset[tabindex='-1']:focus-visible {
 .btn--secondary:hover {
   background: var(--secondary);
   color: var(--bg);
-  transform: translate(-2px, -2px);
+  transform: var(--lift);
   box-shadow: 6px 6px 0 var(--bg-sunken);
 }
 
 .btn:active {
-  transform: translate(2px, 2px);
+  transform: var(--press);
   box-shadow: 1px 1px 0 var(--bg-sunken);
+  transition-duration: 60ms;
 }
 
 /* ---------- Notices ---------- */
@@ -514,15 +566,32 @@ fieldset[tabindex='-1']:focus-visible {
     border-color var(--speed) var(--ease);
 }
 
-.feature--link:hover {
+.feature--link:hover,
+.feature--link:has(.feature__link:focus-visible) {
   border-color: var(--secondary);
-  transform: translate(-2px, -2px);
+  transform: var(--lift);
   box-shadow: calc(var(--shadow-offset) + 2px) calc(var(--shadow-offset) + 2px) 0 var(--secondary);
+}
+
+.feature--link:active {
+  transform: none;
+  box-shadow: 2px 2px 0 var(--secondary);
+  transition-duration: 60ms;
 }
 
 .feature--link:has(.feature__link:focus-visible) {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
+}
+
+.feature__arrow {
+  display: inline-block;
+  transition: transform var(--speed) var(--ease);
+}
+
+.feature--link:hover .feature__arrow,
+.feature--link:has(.feature__link:focus-visible) .feature__arrow {
+  transform: var(--nudge);
 }
 
 .feature__link {
@@ -547,8 +616,15 @@ fieldset[tabindex='-1']:focus-visible {
   color: var(--accent);
 }
 
-.feature--link:hover .feature__more {
+.feature .feature__more {
   text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--speed) var(--ease);
+}
+
+.feature--link:hover .feature__more {
+  text-decoration-color: currentColor;
 }
 
 /* Links styled as buttons */
@@ -559,12 +635,18 @@ a.btn {
 .back-link {
   font-weight: 700;
   color: var(--secondary);
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
   border-radius: 4px;
+  transition:
+    color var(--speed) var(--ease),
+    text-decoration-color var(--speed) var(--ease);
 }
 
 .back-link:hover {
-  text-decoration: underline;
+  color: var(--secondary-light);
+  text-decoration-color: currentColor;
 }
 
 /* ---------- How it works ---------- */
@@ -723,7 +805,7 @@ a.btn {
     white-space: nowrap;
   }
 
-  .progress__btn {
+  .progress__steps .progress__btn {
     align-items: center;
     min-height: 44px;
     justify-content: center;
@@ -751,11 +833,14 @@ button.progress__btn {
   cursor: pointer;
   border-top-color: var(--secondary);
   color: var(--text);
-  transition: background-color var(--speed) var(--ease);
+  transition:
+    background-color var(--speed) var(--ease),
+    border-top-color var(--speed) var(--ease);
 }
 
 button.progress__btn:hover {
   background: var(--secondary-tint);
+  border-top-color: var(--secondary-light);
 }
 
 button.progress__btn:hover .progress__label {
@@ -788,6 +873,7 @@ button.progress__btn:hover .progress__label {
   background: var(--bg-raised);
   box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--bg-sunken);
   min-width: 0;
+  transition: border-color var(--speed) var(--ease);
 }
 
 .choice-group--error {
@@ -851,8 +937,18 @@ button.progress__btn:hover .progress__label {
 
 .choice:hover {
   border-color: var(--secondary);
-  transform: translate(-1px, -1px);
+  transform: var(--lift-sm);
   box-shadow: 3px 3px 0 var(--secondary);
+}
+
+.choice:active {
+  transform: none;
+  box-shadow: 1px 1px 0 var(--secondary);
+  transition-duration: 60ms;
+}
+
+.choice:hover .choice__mark {
+  border-color: var(--secondary-light);
 }
 
 /* Native input kept for accessibility, visually replaced by .choice__mark */
@@ -912,6 +1008,18 @@ button.progress__btn:hover .progress__label {
   background: var(--primary-tint);
 }
 
+/* The tick or dot pops in when an option is chosen */
+.choice input:checked + .choice__mark::after {
+  animation: pop var(--speed) var(--ease);
+}
+
+@keyframes pop {
+  from {
+    scale: 0.3;
+    opacity: 0;
+  }
+}
+
 .choice:has(input:focus-visible) {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
@@ -952,6 +1060,10 @@ button.progress__btn:hover .progress__label {
   display: none;
 }
 
+.field-error:not(:empty) {
+  animation: enter var(--speed) var(--ease);
+}
+
 /* ---------- Results ---------- */
 
 .routine h2 {
@@ -965,9 +1077,23 @@ button.progress__btn:hover .progress__label {
 }
 
 .timeline__slot {
+  animation: enter var(--speed-slow) var(--ease) both;
   position: relative;
   padding-left: var(--space-5);
   border-left: 4px solid var(--secondary);
+}
+
+/* The routine builds up one time-of-day slot at a time */
+.timeline__slot:nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.timeline__slot:nth-child(3) {
+  animation-delay: 160ms;
+}
+
+.timeline__slot:nth-child(4) {
+  animation-delay: 240ms;
 }
 
 .timeline__slot--morning {
@@ -1044,11 +1170,15 @@ button.progress__btn:hover .progress__label {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  transition: transform var(--speed) var(--ease), box-shadow var(--speed) var(--ease);
+  transition:
+    transform var(--speed) var(--ease),
+    box-shadow var(--speed) var(--ease),
+    border-color var(--speed) var(--ease);
 }
 
 .supplement:hover {
-  transform: translate(-2px, -2px);
+  border-color: var(--primary);
+  transform: var(--lift);
   box-shadow: calc(var(--shadow-offset) + 2px) calc(var(--shadow-offset) + 2px) 0 var(--primary);
 }
 
@@ -1103,10 +1233,61 @@ button.progress__btn:hover .progress__label {
   font-weight: 700;
   color: var(--secondary);
   border-radius: 4px;
+  list-style: none;
+  transition: color var(--speed) var(--ease);
+}
+
+.supplement__why summary::-webkit-details-marker {
+  display: none;
+}
+
+.supplement__why summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition:
+    color var(--speed) var(--ease),
+    text-decoration-color var(--speed) var(--ease);
+}
+
+/* Chevron that turns to point down when open */
+.supplement__why summary::before {
+  content: '▸';
+  display: inline-block;
+  transition: transform var(--speed) var(--ease);
+}
+
+.supplement__why[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.supplement__why summary:hover,
+.answers-recap summary:hover {
+  color: var(--secondary-light);
 }
 
 .supplement__why summary:hover {
-  text-decoration: underline;
+  text-decoration-color: currentColor;
+}
+
+/* Disclosures open and close smoothly where the browser supports it */
+:root {
+  interpolate-size: allow-keywords;
+}
+
+details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size var(--speed-slow) var(--ease),
+    content-visibility var(--speed-slow) allow-discrete;
+}
+
+details[open]::details-content {
+  block-size: auto;
 }
 
 .supplement__why ul {
@@ -1184,7 +1365,10 @@ button.progress__btn:hover .progress__label {
 }
 
 .answers-recap summary {
-  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
 }
 
 .answers-recap summary::-webkit-details-marker {
@@ -1194,17 +1378,26 @@ button.progress__btn:hover .progress__label {
 .answers-recap summary h2 {
   display: inline;
   margin: 0;
+  transition: color var(--speed) var(--ease);
 }
 
+.answers-recap summary:hover h2 {
+  color: var(--text);
+}
+
+/* "+" turns into "×" when open */
 .answers-recap summary::after {
-  content: ' +';
+  content: '+';
+  display: inline-block;
   font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-size: 1.8rem;
+  line-height: 1;
   color: var(--accent);
+  transition: transform var(--speed) var(--ease);
 }
 
 .answers-recap[open] summary::after {
-  content: ' –';
+  transform: rotate(45deg);
 }
 
 .answers-recap[open] summary {
@@ -1263,22 +1456,33 @@ button.progress__btn:hover .progress__label {
 
 /* ---------- Reduced motion ---------- */
 
+/*
+ * For people who ask their system for less motion: nothing moves, slides,
+ * rotates or pops. Hover states still change colour, border and shadow
+ * (instantly), so every control still gives clear feedback.
+ */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
+  :root {
+    --lift: none;
+    --lift-sm: none;
+    --press: none;
+    --nudge: none;
+    --nudge-back: none;
+    --spin: none;
+    --enter-offset: 0;
   }
 
-  .btn:hover,
-  .btn:active,
-  .choice:hover,
-  .supplement:hover,
-  .feature--link:hover {
-    transform: none;
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after,
+  details::details-content {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }
 

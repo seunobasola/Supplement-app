@@ -43,7 +43,7 @@ export default function Welcome({ onStart, onResume, hasAnswers, focusHeading })
             <p>{f.text}</p>
             {f.href && (
               <p className="feature__more" aria-hidden="true">
-                {f.more} →
+                {f.more} <span className="feature__arrow">→</span>
               </p>
             )}
           </li>

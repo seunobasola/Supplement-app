@@ -49,7 +49,7 @@ export default function HowItWorksPage() {
     <article className="screen how" aria-labelledby="how-heading">
       <p>
         <Link href="/" className="back-link">
-          <span aria-hidden="true">← </span>Back to start
+          <span className="arrow arrow--back" aria-hidden="true">←</span>Back to start
         </Link>
       </p>
 
@@ -133,10 +133,10 @@ export default function HowItWorksPage() {
 
       <div className="actions actions--split">
         <Link href="/" className="btn btn--secondary">
-          <span aria-hidden="true">← </span>Back to start
+          <span className="arrow arrow--back" aria-hidden="true">←</span>Back to start
         </Link>
         <Link href="/#start" className="btn btn--primary">
-          Start the questionnaire<span aria-hidden="true"> →</span>
+          Start the questionnaire<span className="arrow arrow--forward" aria-hidden="true">→</span>
         </Link>
       </div>
     </article>

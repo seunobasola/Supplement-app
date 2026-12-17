@@ -19,10 +19,10 @@ export default function Results({ answers, onEdit, onRestart, focusHeading }) {
 
       <div className="actions actions--split results__actions">
         <Button variant="secondary" onClick={onEdit}>
-          <span aria-hidden="true">← </span>Revise my answers
+          <span className="arrow arrow--back" aria-hidden="true">←</span>Revise my answers
         </Button>
         <Button onClick={onRestart}>
-          <span aria-hidden="true">↺ </span>Start over
+          <span className="arrow arrow--restart" aria-hidden="true">↺</span>Start over
         </Button>
       </div>
     </section>
