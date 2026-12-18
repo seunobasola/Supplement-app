@@ -4,33 +4,33 @@
 
 :root {
   /* Palette: brand fills, stripes and shadows */
-  --primary: #f472b6; /* sweet berry pink */
-  --secondary: #6ee7b7; /* soft matcha mint */
-  --accent: #fcd34d; /* warm buttercream */
-  --bg: #fffbeb; /* warm vanilla cream */
-  --text: #3f2e3e; /* deep plum charcoal */
+  --primary: #fb7185; /* soft rose coral */
+  --secondary: #7dd3fc; /* pastel sky blue */
+  --accent: #fdba74; /* apricot sorbet */
+  --bg: #fff8f6; /* blush milk */
+  --text: #334155; /* soft slate navy */
 
-  /* Ink shades: the brand colours are too pale to read as text on cream, so
+  /* Ink shades: the brand colours are too pale to read as text on blush, so
      text, links and focus rings use these deeper versions (all pass WCAG AA). */
-  --primary-ink: #be185d;
-  --secondary-ink: #047857;
-  --secondary-ink-hover: #065f46;
-  --accent-ink: #92400e;
-  --on-fill: #3f2e3e; /* text on pink, mint or buttercream fills */
-  --focus: #be185d;
+  --primary-ink: #be123c;
+  --secondary-ink: #0369a1;
+  --secondary-ink-hover: #075985;
+  --accent-ink: #9a3412;
+  --on-fill: #1e293b; /* text on rose, sky or apricot fills (slate is too light on rose) */
+  --focus: #be123c;
 
   /* Other shades derived from the palette */
-  --primary-dark: #ec4899;
-  --primary-light: #f9a8d4; /* primary hover */
-  --secondary-light: #a7f3d0;
+  --primary-dark: #f43f5e;
+  --primary-light: #fda4af; /* primary hover */
+  --secondary-light: #bae6fd;
   --bg-raised: #ffffff;
-  --bg-sunken: #fdf2d3;
-  --text-muted: #66545f;
-  --line: rgba(63, 46, 62, 0.22);
-  --shadow: #3f2e3e; /* hard retro drop shadow */
-  --warning-bg: #fef3c7;
-  --primary-tint: rgba(244, 114, 182, 0.12);
-  --secondary-tint: rgba(110, 231, 183, 0.18);
+  --bg-sunken: #fcebe6;
+  --text-muted: #55606f;
+  --line: rgba(51, 65, 85, 0.22);
+  --shadow: #334155; /* hard retro drop shadow */
+  --warning-bg: #ffedd5;
+  --primary-tint: rgba(251, 113, 133, 0.12);
+  --secondary-tint: rgba(125, 211, 252, 0.18);
 
   --font-display: 'Righteous', 'Trebuchet MS', system-ui, sans-serif;
   --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -80,9 +80,9 @@ body {
   background-color: var(--bg);
   /* Subtle retro grid and a warm horizon glow */
   background-image:
-    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(244, 114, 182, 0.16), transparent 70%),
-    linear-gradient(rgba(63, 46, 62, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(63, 46, 62, 0.045) 1px, transparent 1px);
+    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(251, 113, 133, 0.16), transparent 70%),
+    linear-gradient(rgba(51, 65, 85, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(51, 65, 85, 0.045) 1px, transparent 1px);
   background-size: auto, 32px 32px, 32px 32px;
   color: var(--text);
   font-family: var(--font-body);
@@ -248,7 +248,7 @@ fieldset[tabindex='-1']:focus-visible {
   width: 1100px;
   height: 1100px;
   transform: translate(-50%, -50%);
-  background: repeating-conic-gradient(rgba(252, 211, 77, 0.22) 0deg 6deg, transparent 6deg 18deg);
+  background: repeating-conic-gradient(rgba(253, 186, 116, 0.24) 0deg 6deg, transparent 6deg 18deg);
   pointer-events: none;
 }
 
