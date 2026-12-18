@@ -4,33 +4,33 @@
 
 :root {
   /* Palette: brand fills, stripes and shadows */
-  --primary: #fb7185; /* soft rose coral */
-  --secondary: #7dd3fc; /* pastel sky blue */
-  --accent: #fdba74; /* apricot sorbet */
-  --bg: #fff8f6; /* blush milk */
-  --text: #334155; /* soft slate navy */
+  --primary: #ff6b6b; /* vibrant coral */
+  --secondary: #4ecdc4; /* soft teal */
+  --accent: #ffe66d; /* warm lemon */
+  --bg: #0f172a; /* deep slate navy */
+  --text: #f1f5f9; /* crisp ice white */
 
-  /* Ink shades: the brand colours are too pale to read as text on blush, so
-     text, links and focus rings use these deeper versions (all pass WCAG AA). */
-  --primary-ink: #be123c;
-  --secondary-ink: #0369a1;
-  --secondary-ink-hover: #075985;
-  --accent-ink: #9a3412;
-  --on-fill: #1e293b; /* text on rose, sky or apricot fills (slate is too light on rose) */
-  --focus: #be123c;
+  /* Ink shades: the colours used for text, links and focus rings. On this dark
+     background the brand colours themselves are readable (all pass WCAG AA). */
+  --primary-ink: #ff6b6b;
+  --secondary-ink: #4ecdc4;
+  --secondary-ink-hover: #7edcd5;
+  --accent-ink: #ffe66d;
+  --on-fill: #0f172a; /* text on coral, teal or lemon fills */
+  --focus: #ffe66d;
 
   /* Other shades derived from the palette */
-  --primary-dark: #f43f5e;
-  --primary-light: #fda4af; /* primary hover */
-  --secondary-light: #bae6fd;
-  --bg-raised: #ffffff;
-  --bg-sunken: #fcebe6;
-  --text-muted: #55606f;
-  --line: rgba(51, 65, 85, 0.22);
-  --shadow: #334155; /* hard retro drop shadow */
-  --warning-bg: #ffedd5;
-  --primary-tint: rgba(251, 113, 133, 0.12);
-  --secondary-tint: rgba(125, 211, 252, 0.18);
+  --primary-dark: #e85a5a;
+  --primary-light: #ff8a8a; /* primary hover */
+  --secondary-light: #7edcd5;
+  --bg-raised: #1e293b;
+  --bg-sunken: #0a1020;
+  --text-muted: #cbd5e1;
+  --line: rgba(241, 245, 249, 0.2);
+  --shadow: #0a1020; /* hard retro drop shadow */
+  --warning-bg: #2a2716;
+  --primary-tint: rgba(255, 107, 107, 0.14);
+  --secondary-tint: rgba(78, 205, 196, 0.12);
 
   --font-display: 'Righteous', 'Trebuchet MS', system-ui, sans-serif;
   --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -60,7 +60,7 @@
   --space-6: 2rem;
   --space-7: 3rem;
 
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 *,
@@ -80,9 +80,9 @@ body {
   background-color: var(--bg);
   /* Subtle retro grid and a warm horizon glow */
   background-image:
-    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(251, 113, 133, 0.16), transparent 70%),
-    linear-gradient(rgba(51, 65, 85, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(51, 65, 85, 0.045) 1px, transparent 1px);
+    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(255, 107, 107, 0.14), transparent 70%),
+    linear-gradient(rgba(241, 245, 249, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(241, 245, 249, 0.035) 1px, transparent 1px);
   background-size: auto, 32px 32px, 32px 32px;
   color: var(--text);
   font-family: var(--font-body);
@@ -248,7 +248,7 @@ fieldset[tabindex='-1']:focus-visible {
   width: 1100px;
   height: 1100px;
   transform: translate(-50%, -50%);
-  background: repeating-conic-gradient(rgba(253, 186, 116, 0.24) 0deg 6deg, transparent 6deg 18deg);
+  background: repeating-conic-gradient(rgba(255, 230, 109, 0.06) 0deg 6deg, transparent 6deg 18deg);
   pointer-events: none;
 }
 
@@ -264,7 +264,7 @@ fieldset[tabindex='-1']:focus-visible {
   font-family: var(--font-display);
   font-size: clamp(2.1rem, 6vw + 0.5rem, 4.4rem);
   line-height: 1;
-  color: var(--text);
+  color: var(--accent-ink);
   text-shadow:
     3px 3px 0 var(--primary),
     6px 6px 0 var(--secondary);
@@ -814,7 +814,7 @@ a.btn {
   font-family: var(--font-display);
   font-size: 2.6rem;
   line-height: 1;
-  color: var(--text);
+  color: var(--accent-ink);
   text-shadow: 3px 3px 0 var(--primary);
 }
 
@@ -1241,7 +1241,7 @@ button.progress__btn:hover .progress__label {
 }
 
 .day__frame:focus-within {
-  border-color: var(--time-ink);
+  border-color: color-mix(in srgb, var(--time-ink) 60%, transparent);
 }
 
 /* Tabs: one per time of day */
