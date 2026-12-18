@@ -3,24 +3,34 @@
    ========================================================================== */
 
 :root {
-  /* Palette */
-  --primary: #ff6b6b; /* vibrant coral */
-  --secondary: #4ecdc4; /* soft teal */
-  --accent: #ffe66d; /* warm lemon */
-  --bg: #0f172a; /* deep slate navy */
-  --text: #f1f5f9; /* crisp ice white */
+  /* Palette: brand fills, stripes and shadows */
+  --primary: #f472b6; /* sweet berry pink */
+  --secondary: #6ee7b7; /* soft matcha mint */
+  --accent: #fcd34d; /* warm buttercream */
+  --bg: #fffbeb; /* warm vanilla cream */
+  --text: #3f2e3e; /* deep plum charcoal */
 
-  /* Shades derived from the palette (all text pairings pass WCAG AA) */
-  --primary-dark: #e85a5a;
-  --primary-light: #ff8a8a; /* primary hover */
-  --secondary-light: #7edcd5;
-  --bg-raised: #1e293b;
-  --bg-sunken: #0a1020;
-  --text-muted: #cbd5e1;
-  --line: rgba(241, 245, 249, 0.2);
-  --warning-bg: #2a2716;
-  --primary-tint: rgba(255, 107, 107, 0.14);
-  --secondary-tint: rgba(78, 205, 196, 0.12);
+  /* Ink shades: the brand colours are too pale to read as text on cream, so
+     text, links and focus rings use these deeper versions (all pass WCAG AA). */
+  --primary-ink: #be185d;
+  --secondary-ink: #047857;
+  --secondary-ink-hover: #065f46;
+  --accent-ink: #92400e;
+  --on-fill: #3f2e3e; /* text on pink, mint or buttercream fills */
+  --focus: #be185d;
+
+  /* Other shades derived from the palette */
+  --primary-dark: #ec4899;
+  --primary-light: #f9a8d4; /* primary hover */
+  --secondary-light: #a7f3d0;
+  --bg-raised: #ffffff;
+  --bg-sunken: #fdf2d3;
+  --text-muted: #66545f;
+  --line: rgba(63, 46, 62, 0.22);
+  --shadow: #3f2e3e; /* hard retro drop shadow */
+  --warning-bg: #fef3c7;
+  --primary-tint: rgba(244, 114, 182, 0.12);
+  --secondary-tint: rgba(110, 231, 183, 0.18);
 
   --font-display: 'Righteous', 'Trebuchet MS', system-ui, sans-serif;
   --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -50,7 +60,7 @@
   --space-6: 2rem;
   --space-7: 3rem;
 
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 *,
@@ -70,9 +80,9 @@ body {
   background-color: var(--bg);
   /* Subtle retro grid and a warm horizon glow */
   background-image:
-    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(255, 107, 107, 0.14), transparent 70%),
-    linear-gradient(rgba(241, 245, 249, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(241, 245, 249, 0.035) 1px, transparent 1px);
+    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(244, 114, 182, 0.16), transparent 70%),
+    linear-gradient(rgba(63, 46, 62, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(63, 46, 62, 0.045) 1px, transparent 1px);
   background-size: auto, 32px 32px, 32px 32px;
   color: var(--text);
   font-family: var(--font-body);
@@ -100,12 +110,12 @@ h1 {
 
 h2 {
   font-size: clamp(1.3rem, 1.5vw + 0.9rem, 1.65rem);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 h3 {
   font-size: 1.25rem;
-  color: var(--secondary);
+  color: var(--secondary-ink);
 }
 
 h4 {
@@ -123,7 +133,7 @@ ol {
 }
 
 a {
-  color: var(--secondary);
+  color: var(--secondary-ink);
 }
 
 /* ---------- Accessibility helpers ---------- */
@@ -147,7 +157,7 @@ a {
   z-index: 10;
   padding: var(--space-2) var(--space-4);
   background: var(--accent);
-  color: var(--bg);
+  color: var(--on-fill);
   font-weight: 700;
   border-radius: var(--radius-sm);
   text-decoration: none;
@@ -181,7 +191,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -195,7 +205,7 @@ fieldset[tabindex='-1']:focus {
 }
 
 fieldset[tabindex='-1']:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--focus);
 }
 
 /* ---------- Layout ---------- */
@@ -238,7 +248,7 @@ fieldset[tabindex='-1']:focus-visible {
   width: 1100px;
   height: 1100px;
   transform: translate(-50%, -50%);
-  background: repeating-conic-gradient(rgba(255, 230, 109, 0.06) 0deg 6deg, transparent 6deg 18deg);
+  background: repeating-conic-gradient(rgba(252, 211, 77, 0.22) 0deg 6deg, transparent 6deg 18deg);
   pointer-events: none;
 }
 
@@ -254,7 +264,7 @@ fieldset[tabindex='-1']:focus-visible {
   font-family: var(--font-display);
   font-size: clamp(2.1rem, 6vw + 0.5rem, 4.4rem);
   line-height: 1;
-  color: var(--accent);
+  color: var(--text);
   text-shadow:
     3px 3px 0 var(--primary),
     6px 6px 0 var(--secondary);
@@ -268,7 +278,7 @@ fieldset[tabindex='-1']:focus-visible {
   border-radius: 999px;
   background: linear-gradient(90deg, var(--primary) 50%, var(--secondary) 50%);
   border: 3px solid var(--accent);
-  box-shadow: 3px 3px 0 var(--bg-sunken);
+  box-shadow: 3px 3px 0 var(--shadow);
   transform: rotate(-20deg);
 }
 
@@ -324,7 +334,7 @@ fieldset[tabindex='-1']:focus-visible {
 }
 
 .site-footer a {
-  color: var(--secondary);
+  color: var(--secondary-ink);
   font-weight: 700;
   text-underline-offset: 3px;
   border-radius: 2px;
@@ -332,7 +342,7 @@ fieldset[tabindex='-1']:focus-visible {
 }
 
 .site-footer a:hover {
-  color: var(--secondary-light);
+  color: var(--secondary-ink-hover);
 }
 
 /* ---------- Shared pieces ---------- */
@@ -370,7 +380,7 @@ fieldset[tabindex='-1']:focus-visible {
   font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--secondary);
+  color: var(--secondary-ink);
 }
 
 .lede {
@@ -384,7 +394,7 @@ fieldset[tabindex='-1']:focus-visible {
   border: 2px solid var(--line);
   border-radius: var(--radius);
   padding: var(--space-5);
-  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--bg-sunken);
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--shadow);
 }
 
 .card > :last-child {
@@ -392,7 +402,7 @@ fieldset[tabindex='-1']:focus-visible {
 }
 
 .card--accent {
-  border-color: var(--accent);
+  border-color: var(--accent-ink);
 }
 
 .actions {
@@ -447,7 +457,7 @@ fieldset[tabindex='-1']:focus-visible {
 
 .btn--primary {
   background: var(--primary);
-  color: var(--bg);
+  color: var(--on-fill);
   box-shadow: 4px 4px 0 var(--secondary);
 }
 
@@ -459,21 +469,21 @@ fieldset[tabindex='-1']:focus-visible {
 
 .btn--secondary {
   background: transparent;
-  color: var(--secondary);
-  border-color: var(--secondary);
-  box-shadow: 4px 4px 0 var(--bg-sunken);
+  color: var(--secondary-ink);
+  border-color: var(--secondary-ink);
+  box-shadow: 4px 4px 0 var(--shadow);
 }
 
 .btn--secondary:hover {
   background: var(--secondary);
-  color: var(--bg);
+  color: var(--on-fill);
   transform: var(--lift);
-  box-shadow: 6px 6px 0 var(--bg-sunken);
+  box-shadow: 6px 6px 0 var(--shadow);
 }
 
 .btn:active {
   transform: var(--press);
-  box-shadow: 1px 1px 0 var(--bg-sunken);
+  box-shadow: 1px 1px 0 var(--shadow);
   transition-duration: 60ms;
 }
 
@@ -490,7 +500,7 @@ fieldset[tabindex='-1']:focus-visible {
 }
 
 .notice--warning {
-  border-color: var(--accent);
+  border-color: var(--accent-ink);
   background: var(--warning-bg);
 }
 
@@ -502,7 +512,7 @@ fieldset[tabindex='-1']:focus-visible {
   height: 2rem;
   border-radius: 50%;
   background: var(--secondary);
-  color: var(--bg);
+  color: var(--on-fill);
   font-family: var(--font-display);
   font-size: 1.1rem;
 }
@@ -524,7 +534,7 @@ fieldset[tabindex='-1']:focus-visible {
 /* A notice that links somewhere: the whole notice is clickable */
 .notice--link {
   position: relative;
-  box-shadow: 4px 4px 0 var(--bg-sunken);
+  box-shadow: 4px 4px 0 var(--shadow);
   transition:
     transform var(--speed) var(--ease),
     box-shadow var(--speed) var(--ease),
@@ -549,7 +559,7 @@ fieldset[tabindex='-1']:focus-visible {
 }
 
 .notice--link:has(.notice__link:focus-visible) {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -572,11 +582,11 @@ fieldset[tabindex='-1']:focus-visible {
 .notice .notice__more {
   margin-top: var(--space-2);
   font-weight: 700;
-  color: var(--secondary);
+  color: var(--secondary-ink);
 }
 
 .notice--warning .notice__more {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 /* "Read more" text in linked cards: the underline fades in on hover, text only */
@@ -601,7 +611,7 @@ fieldset[tabindex='-1']:focus-visible {
 }
 
 .reason-list li::marker {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 /* ---------- Welcome ---------- */
@@ -620,7 +630,7 @@ fieldset[tabindex='-1']:focus-visible {
   background: var(--bg-raised);
   border: 2px solid var(--line);
   border-radius: var(--radius);
-  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--bg-sunken);
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--shadow);
 }
 
 .feature::before {
@@ -636,7 +646,7 @@ fieldset[tabindex='-1']:focus-visible {
 
 .feature__title {
   font-size: 1.25rem;
-  color: var(--secondary);
+  color: var(--secondary-ink);
 }
 
 .feature p {
@@ -654,7 +664,7 @@ fieldset[tabindex='-1']:focus-visible {
 
 .feature--link:hover,
 .feature--link:has(.feature__link:focus-visible) {
-  border-color: var(--secondary);
+  border-color: var(--secondary-ink);
   transform: var(--lift);
   box-shadow: calc(var(--shadow-offset) + 2px) calc(var(--shadow-offset) + 2px) 0 var(--secondary);
 }
@@ -666,7 +676,7 @@ fieldset[tabindex='-1']:focus-visible {
 }
 
 .feature--link:has(.feature__link:focus-visible) {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -699,7 +709,7 @@ fieldset[tabindex='-1']:focus-visible {
 .feature .feature__more {
   margin-top: var(--space-3);
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 
@@ -710,7 +720,7 @@ a.btn {
 
 .back-link {
   font-weight: 700;
-  color: var(--secondary);
+  color: var(--secondary-ink);
   text-decoration: underline;
   text-decoration-color: transparent;
   text-underline-offset: 3px;
@@ -721,7 +731,7 @@ a.btn {
 }
 
 .back-link:hover {
-  color: var(--secondary-light);
+  color: var(--secondary-ink-hover);
   text-decoration-color: currentColor;
 }
 
@@ -768,7 +778,7 @@ a.btn {
   font-family: var(--font-display);
   font-size: 1.2rem;
   line-height: 1.3;
-  color: var(--primary);
+  color: var(--primary-ink);
 }
 
 /* ---------- How it works ---------- */
@@ -804,7 +814,7 @@ a.btn {
   font-family: var(--font-display);
   font-size: 2.6rem;
   line-height: 1;
-  color: var(--accent);
+  color: var(--text);
   text-shadow: 3px 3px 0 var(--primary);
 }
 
@@ -855,7 +865,7 @@ a.btn {
   padding: 2px var(--space-3);
   border-radius: 999px;
   background: var(--secondary);
-  color: var(--bg);
+  color: var(--on-fill);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 700;
@@ -953,7 +963,7 @@ a.btn {
 
 button.progress__btn {
   cursor: pointer;
-  border-top-color: var(--secondary);
+  border-top-color: var(--secondary-ink);
   color: var(--text);
   transition:
     background-color var(--speed) var(--ease),
@@ -962,7 +972,7 @@ button.progress__btn {
 
 button.progress__btn:hover {
   background: var(--secondary-tint);
-  border-top-color: var(--secondary-light);
+  border-top-color: var(--secondary-ink-hover);
 }
 
 button.progress__btn:hover .progress__label {
@@ -970,14 +980,14 @@ button.progress__btn:hover .progress__label {
 }
 
 .progress__step--current .progress__btn {
-  border-top-color: var(--primary);
+  border-top-color: var(--primary-ink);
   color: var(--text);
   font-weight: 700;
 }
 
 .progress__num {
   font-family: var(--font-mono);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 /* ---------- Questionnaire choices ---------- */
@@ -993,13 +1003,13 @@ button.progress__btn:hover .progress__label {
   border: 2px solid var(--line);
   border-radius: var(--radius);
   background: var(--bg-raised);
-  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--bg-sunken);
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--shadow);
   min-width: 0;
   transition: border-color var(--speed) var(--ease);
 }
 
 .choice-group--error {
-  border-color: var(--accent);
+  border-color: var(--accent-ink);
 }
 
 .choice-group__legend {
@@ -1009,7 +1019,7 @@ button.progress__btn:hover .progress__label {
   margin-bottom: var(--space-2);
   font-family: var(--font-display);
   font-size: 1.3rem;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .choice-group__legend + * {
@@ -1058,7 +1068,7 @@ button.progress__btn:hover .progress__label {
 }
 
 .choice:hover {
-  border-color: var(--secondary);
+  border-color: var(--secondary-ink);
   transform: var(--lift-sm);
   box-shadow: 3px 3px 0 var(--secondary);
 }
@@ -1070,7 +1080,7 @@ button.progress__btn:hover .progress__label {
 }
 
 .choice:hover .choice__mark {
-  border-color: var(--secondary-light);
+  border-color: var(--secondary-ink-hover);
 }
 
 /* Native input kept for accessibility, visually replaced by .choice__mark */
@@ -1100,7 +1110,7 @@ button.progress__btn:hover .progress__label {
 
 .choice input:checked + .choice__mark {
   background: var(--primary);
-  border-color: var(--primary);
+  border-color: var(--primary-ink);
 }
 
 /* Checkbox tick */
@@ -1126,7 +1136,7 @@ button.progress__btn:hover .progress__label {
 }
 
 .choice:has(input:checked) {
-  border-color: var(--primary);
+  border-color: var(--primary-ink);
   background: var(--primary-tint);
 }
 
@@ -1143,7 +1153,7 @@ button.progress__btn:hover .progress__label {
 }
 
 .choice:has(input:focus-visible) {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -1175,7 +1185,7 @@ button.progress__btn:hover .progress__label {
 .field-error {
   margin: var(--space-3) 0 0;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .field-error:empty {
@@ -1208,26 +1218,30 @@ button.progress__btn:hover .progress__label {
   margin-bottom: var(--space-4);
 }
 
+/* --time is the fill colour for the time of day on show; --time-ink its readable text shade */
 .day__frame {
   --time: var(--accent);
+  --time-ink: var(--accent-ink);
   border: 2px solid var(--line);
   border-radius: var(--radius);
   background: var(--bg-raised);
-  box-shadow: 6px 6px 0 var(--bg-sunken);
+  box-shadow: 6px 6px 0 var(--shadow);
   overflow: hidden;
   transition: border-color var(--speed) var(--ease);
 }
 
 .day__frame:has(.day__tab--afternoon[aria-selected='true']) {
   --time: var(--secondary);
+  --time-ink: var(--secondary-ink);
 }
 
 .day__frame:has(.day__tab--night[aria-selected='true']) {
   --time: var(--primary);
+  --time-ink: var(--primary-ink);
 }
 
 .day__frame:focus-within {
-  border-color: color-mix(in srgb, var(--time) 60%, transparent);
+  border-color: var(--time-ink);
 }
 
 /* Tabs: one per time of day */
@@ -1259,12 +1273,18 @@ button.progress__btn:hover .progress__label {
     border-color var(--speed) var(--ease);
 }
 
+.day__tab--morning {
+  --tab-ink: var(--accent-ink);
+}
+
 .day__tab--afternoon {
   --tab-colour: var(--secondary);
+  --tab-ink: var(--secondary-ink);
 }
 
 .day__tab--night {
   --tab-colour: var(--primary);
+  --tab-ink: var(--primary-ink);
 }
 
 .day__tab + .day__tab {
@@ -1272,7 +1292,7 @@ button.progress__btn:hover .progress__label {
 }
 
 .day__tab svg {
-  color: var(--tab-colour);
+  color: var(--tab-ink);
   transition: transform var(--speed) var(--ease);
 }
 
@@ -1292,7 +1312,7 @@ button.progress__btn:hover .progress__label {
 }
 
 .day__tab:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--focus);
   outline-offset: -5px;
 }
 
@@ -1314,7 +1334,7 @@ button.progress__btn:hover .progress__label {
 
 .day__tab[aria-selected='true'] .day__tab-count {
   background: var(--tab-colour);
-  color: var(--bg);
+  color: var(--on-fill);
 }
 
 /* The sliding track of panels */
@@ -1344,7 +1364,7 @@ button.progress__btn:hover .progress__label {
 }
 
 .day__panel:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--focus);
   outline-offset: -6px;
   border-radius: var(--radius);
 }
@@ -1364,7 +1384,7 @@ button.progress__btn:hover .progress__label {
   height: 48px;
   border-radius: 50%;
   background: var(--time);
-  color: var(--bg);
+  color: var(--on-fill);
 }
 
 .day__time {
@@ -1372,7 +1392,7 @@ button.progress__btn:hover .progress__label {
   font-family: var(--font-display);
   font-size: 1.5rem;
   line-height: 1.2;
-  color: var(--time);
+  color: var(--time-ink);
 }
 
 .day__note {
@@ -1465,8 +1485,8 @@ button.progress__btn:hover .progress__label {
 }
 
 .day__arrow:hover {
-  border-color: var(--time);
-  color: var(--time);
+  border-color: var(--time-ink);
+  color: var(--time-ink);
 }
 
 .day__arrow:hover .arrow--back {
@@ -1478,7 +1498,7 @@ button.progress__btn:hover .progress__label {
 }
 
 .day__arrow:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -1550,19 +1570,19 @@ button.progress__btn:hover .progress__label {
 }
 
 .timeline__slot--morning {
-  border-left-color: var(--accent);
+  border-left-color: var(--accent-ink);
 }
 
 .timeline__slot--meal {
-  border-left-color: var(--secondary);
+  border-left-color: var(--secondary-ink);
 }
 
 .timeline__slot--activity {
-  border-left-color: var(--secondary-light);
+  border-left-color: var(--secondary-ink-hover);
 }
 
 .timeline__slot--evening {
-  border-left-color: var(--primary);
+  border-left-color: var(--primary-ink);
 }
 
 .timeline__slot::before {
@@ -1579,16 +1599,16 @@ button.progress__btn:hover .progress__label {
 }
 
 .timeline__slot--morning::before {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .timeline__slot--meal::before,
 .timeline__slot--activity::before {
-  color: var(--secondary);
+  color: var(--secondary-ink);
 }
 
 .timeline__slot--evening::before {
-  color: var(--primary);
+  color: var(--primary-ink);
 }
 
 .timeline__label {
@@ -1630,7 +1650,7 @@ button.progress__btn:hover .progress__label {
 }
 
 .supplement:hover {
-  border-color: var(--primary);
+  border-color: var(--primary-ink);
   transform: var(--lift);
   box-shadow: calc(var(--shadow-offset) + 2px) calc(var(--shadow-offset) + 2px) 0 var(--primary);
 }
@@ -1649,7 +1669,7 @@ button.progress__btn:hover .progress__label {
 
 .supplement__name {
   margin: 0;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .supplement--taking {
@@ -1660,7 +1680,7 @@ button.progress__btn:hover .progress__label {
   padding: 2px var(--space-3);
   border-radius: 999px;
   background: var(--secondary);
-  color: var(--bg);
+  color: var(--on-fill);
   font-size: 0.8rem;
   font-weight: 700;
 }
@@ -1677,14 +1697,14 @@ button.progress__btn:hover .progress__label {
   font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--secondary);
+  color: var(--secondary-ink);
 }
 
 .supplement__why summary,
 .answers-recap summary {
   cursor: pointer;
   font-weight: 700;
-  color: var(--secondary);
+  color: var(--secondary-ink);
   border-radius: 4px;
   list-style: none;
   transition: color var(--speed) var(--ease);
@@ -1719,7 +1739,7 @@ button.progress__btn:hover .progress__label {
 
 .supplement__why summary:hover,
 .answers-recap summary:hover {
-  color: var(--secondary-light);
+  color: var(--secondary-ink-hover);
 }
 
 .supplement__why summary:hover {
@@ -1763,7 +1783,7 @@ details[open]::details-content {
 
 .supplement__notes li::before {
   content: '★ ';
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .two-col {
@@ -1845,7 +1865,7 @@ details[open]::details-content {
   font-family: var(--font-display);
   font-size: 1.8rem;
   line-height: 1;
-  color: var(--accent);
+  color: var(--accent-ink);
   transition: transform var(--speed) var(--ease);
 }
 
