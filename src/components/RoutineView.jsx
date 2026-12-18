@@ -1,5 +1,6 @@
 import { SLOTS } from '../logic/recommend.js';
 import AnswerSummary from './AnswerSummary.jsx';
+import DayCarousel from './DayCarousel.jsx';
 import Notice from './Notice.jsx';
 import ScreenHeading from './ScreenHeading.jsx';
 import SupplementCard from './SupplementCard.jsx';
@@ -36,9 +37,11 @@ export default function RoutineView({ routine, answers, focusHeading }) {
         </p>
       </Notice>
 
+      {items.length > 0 && <DayCarousel items={items} />}
+
       {slots.length > 0 && (
         <section className="routine" aria-labelledby="routine-heading">
-          <h2 id="routine-heading">Your day at a glance</h2>
+          <h2 id="routine-heading">Your routine in detail</h2>
           <ol className="timeline">
             {slots.map((slot) => (
               <li key={slot.id} className={`timeline__slot timeline__slot--${slot.id}`}>

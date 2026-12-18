@@ -1192,6 +1192,337 @@ button.progress__btn:hover .progress__label {
   margin-bottom: var(--space-5);
 }
 
+/* ---------- Day at a glance: Morning / Afternoon / Night carousel ---------- */
+
+/* min-width: 0 stops the off-screen panels from widening the page grid */
+.day {
+  min-width: 0;
+}
+
+.day > h2 {
+  margin-bottom: var(--space-2);
+}
+
+.day__intro {
+  color: var(--text-muted);
+  margin-bottom: var(--space-4);
+}
+
+.day__frame {
+  --time: var(--accent);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+  box-shadow: 6px 6px 0 var(--bg-sunken);
+  overflow: hidden;
+  transition: border-color var(--speed) var(--ease);
+}
+
+.day__frame:has(.day__tab--afternoon[aria-selected='true']) {
+  --time: var(--secondary);
+}
+
+.day__frame:has(.day__tab--night[aria-selected='true']) {
+  --time: var(--primary);
+}
+
+.day__frame:focus-within {
+  border-color: color-mix(in srgb, var(--time) 60%, transparent);
+}
+
+/* Tabs: one per time of day */
+.day__tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 2px solid var(--line);
+  background: var(--bg-sunken);
+}
+
+.day__tab {
+  --tab-colour: var(--accent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-2);
+  border: 0;
+  border-bottom: 4px solid transparent;
+  margin-bottom: -2px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    color var(--speed) var(--ease),
+    background-color var(--speed) var(--ease),
+    border-color var(--speed) var(--ease);
+}
+
+.day__tab--afternoon {
+  --tab-colour: var(--secondary);
+}
+
+.day__tab--night {
+  --tab-colour: var(--primary);
+}
+
+.day__tab + .day__tab {
+  border-left: 2px solid var(--line);
+}
+
+.day__tab svg {
+  color: var(--tab-colour);
+  transition: transform var(--speed) var(--ease);
+}
+
+.day__tab:hover {
+  color: var(--text);
+  background: var(--bg-raised);
+}
+
+.day__tab:hover svg {
+  transform: var(--lift-sm);
+}
+
+.day__tab[aria-selected='true'] {
+  color: var(--text);
+  background: var(--bg-raised);
+  border-bottom-color: var(--tab-colour);
+}
+
+.day__tab:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -5px;
+}
+
+.day__tab-label {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 400;
+}
+
+.day__tab-count {
+  min-width: 1.6rem;
+  padding: 0 var(--space-2);
+  border-radius: 999px;
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.day__tab[aria-selected='true'] .day__tab-count {
+  background: var(--tab-colour);
+  color: var(--bg);
+}
+
+/* The sliding track of panels */
+.day__viewport {
+  overflow: hidden;
+}
+
+.day__track {
+  display: flex;
+  align-items: flex-start;
+  transform: translateX(calc(var(--day-index, 0) * -100%));
+  transition: transform var(--speed-slow) var(--ease);
+}
+
+.day__panel {
+  flex: 0 0 100%;
+  min-width: 0;
+  padding: var(--space-5);
+  transition: opacity var(--speed-slow) var(--ease);
+}
+
+/* Hidden panels fade out and take no height, so the frame fits the panel on show */
+.day__panel[inert] {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+}
+
+.day__panel:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -6px;
+  border-radius: var(--radius);
+}
+
+.day__when {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.day__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--time);
+  color: var(--bg);
+}
+
+.day__time {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--time);
+}
+
+.day__note {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.day__list {
+  list-style: none;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.day__item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-left: 4px solid var(--time);
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunken);
+}
+
+.day__name {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.day__tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.day__tag {
+  padding: 0 var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.day__timing {
+  grid-column: 1 / -1;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.day__empty {
+  margin: 0;
+  padding: var(--space-4);
+  border: 2px dashed var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Previous / next and position dots */
+.day__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-top: 2px solid var(--line);
+}
+
+.day__arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    border-color var(--speed) var(--ease),
+    color var(--speed) var(--ease);
+}
+
+.day__arrow:hover {
+  border-color: var(--time);
+  color: var(--time);
+}
+
+.day__arrow:hover .arrow--back {
+  transform: var(--nudge-back);
+}
+
+.day__arrow:hover .arrow--forward {
+  transform: var(--nudge);
+}
+
+.day__arrow:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.day__dots {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.day__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--line);
+  transition:
+    background-color var(--speed) var(--ease),
+    width var(--speed) var(--ease);
+}
+
+.day__dot.is-active {
+  width: 26px;
+  border-radius: 999px;
+  background: var(--time);
+}
+
+@media (max-width: 480px) {
+  .day__panel {
+    padding: var(--space-4);
+  }
+
+  .day__item {
+    grid-template-columns: 1fr;
+  }
+
+  .day__tags {
+    justify-content: flex-start;
+  }
+}
+
+@media print {
+  .day {
+    display: none;
+  }
+}
+
 .timeline {
   list-style: none;
   display: grid;
